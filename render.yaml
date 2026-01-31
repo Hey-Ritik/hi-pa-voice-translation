@@ -1,0 +1,15 @@
+services:
+  # Backend
+  - type: web
+    name: voice-translator-backend
+    env: node
+    rootCommand: cd server
+    buildCommand: npm install
+    startCommand: node index.js
+    envVars:
+      - key: PORT
+        value: 10000
+    plan: free
+
+  # Frontend (Static Site on Render is also an option, but User asked for Vercel)
+  # Keeping this minimal for backend.
